@@ -1,4 +1,4 @@
-public import RSS_Board_RSS
+public import Rssboard_RSS
 
 extension RSSBoard.RSS.Category: Encodable, Decodable {
 

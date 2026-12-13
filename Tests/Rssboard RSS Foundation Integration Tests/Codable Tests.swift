@@ -3,8 +3,8 @@ import IETF_RFC_1123
 import IETF_RFC_3986
 import IETF_RFC_5322
 import IETF_RFC_5646
-import RSS_Board_RSS
-import RSS_Board_RSS_Foundation_Integration
+import Rssboard_RSS
+import Rssboard_RSS_Foundation_Integration
 import Testing
 
 enum `Codable Tests` {}

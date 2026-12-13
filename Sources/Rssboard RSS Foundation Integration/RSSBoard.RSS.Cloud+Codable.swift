@@ -2,7 +2,7 @@ import IETF_RFC_1123
 import IETF_RFC_1123_Foundation_Integration
 import IETF_RFC_3986
 import IETF_RFC_3986_Foundation_Integration
-public import RSS_Board_RSS
+public import Rssboard_RSS
 
 private typealias CloudProtocol = RSSBoard.RSS.Cloud.`Protocol`
 

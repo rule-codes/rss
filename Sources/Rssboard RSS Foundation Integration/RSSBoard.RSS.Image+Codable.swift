@@ -1,6 +1,6 @@
 internal import IETF_RFC_3986
 import IETF_RFC_3986_Foundation_Integration
-public import RSS_Board_RSS
+public import Rssboard_RSS
 
 extension RSSBoard.RSS.Image: Encodable, Decodable {
 

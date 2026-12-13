@@ -1,25 +1,23 @@
-internal import IETF_RFC_3986
-import IETF_RFC_3986_Foundation_Integration
-public import RSS_Board_RSS
+public import Rssboard_RSS
 
-extension RSSBoard.RSS.Source: Encodable, Decodable {
+extension RSSBoard.RSS.GUID: Encodable, Decodable {
 
     enum CodingKeys: String, CodingKey {
-        case url
         case value
+        case isPermaLink
     }
 
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.init(
-            url: try container.decode(IETF.RFC.`3986`.URI.self, forKey: .url),
-            value: try container.decode(String.self, forKey: .value)
+        try self.init(
+            try container.decode(String.self, forKey: .value),
+            isPermaLink: try container.decodeIfPresent(Bool.self, forKey: .isPermaLink) ?? true
         )
     }
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(url, forKey: .url)
         try container.encode(value, forKey: .value)
+        try container.encode(isPermaLink, forKey: .isPermaLink)
     }
 }

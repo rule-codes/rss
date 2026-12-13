@@ -1,5 +1,5 @@
 import IETF_RFC_3986
-import RSS_Board_RSS
+import Rssboard_RSS
 import Testing
 
 enum `GUID Tests` {}

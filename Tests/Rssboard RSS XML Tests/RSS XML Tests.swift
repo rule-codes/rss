@@ -1,7 +1,7 @@
 #if W3CXML
     import IETF_RFC_5322
-    import RSS_Board_RSS
-    import RSS_Board_RSS_XML
+    import Rssboard_RSS
+    import Rssboard_RSS_XML
     import Testing
     import IETF_RFC_3986
     import W3C_XML

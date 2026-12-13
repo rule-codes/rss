@@ -1,7 +1,7 @@
 import IETF_RFC_3986
 import IETF_RFC_5322
 import IETF_RFC_5646
-import RSS_Board_RSS
+import Rssboard_RSS
 import Testing
 
 enum `Channel Tests` {}
