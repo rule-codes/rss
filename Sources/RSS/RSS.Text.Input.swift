@@ -1,8 +1,8 @@
 public import IETF_RFC_3986
 
-extension RSS {
+extension RSS.Text {
 
-    public struct TextInput: Hashable, Sendable {
+    public struct Input: Hashable, Sendable {
         public let title: String
         public let description: String
         public let name: String

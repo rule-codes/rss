@@ -20,8 +20,7 @@ extension `Codable Tests` {
                 description: "A blog about Swift development",
                 language: try IETF.RFC.`5646`.Tag("en-US"),
                 categories: ["Technology"],
-                skipHours: [12],
-                skipDays: [.monday],
+                skip: .init(hours: [12], days: [.monday]),
                 items: [
                     try RSS.Item(
                         title: "First Post",

@@ -42,7 +42,7 @@ extension `Channel Tests` {
                 copyright: "© 2025",
                 managingEditor: "editor@example.com",
                 technicalContact: "webmaster@example.com",
-                pubDate: pubDate,
+                published: pubDate,
                 generator: "My Generator"
             )
 
@@ -50,7 +50,7 @@ extension `Channel Tests` {
             #expect(channel.copyright == "© 2025")
             #expect(channel.managingEditor == "editor@example.com")
             #expect(channel.technicalContact == "webmaster@example.com")
-            #expect(channel.pubDate == pubDate)
+            #expect(channel.published == pubDate)
             #expect(channel.generator == "My Generator")
         }
 

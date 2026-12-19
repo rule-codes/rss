@@ -2,7 +2,7 @@ internal import IETF_RFC_3986
 import IETF_RFC_3986_Foundation_Integration
 public import RSS
 
-extension RSS.TextInput: Encodable, Decodable {
+extension RSS.Text.Input: Encodable, Decodable {
 
     enum CodingKeys: String, CodingKey {
         case title

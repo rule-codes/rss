@@ -15,17 +15,16 @@ extension RSS {
         public let copyright: String?
         public let managingEditor: String?
         public let technicalContact: String?
-        public let pubDate: IETF.RFC.`5322`.DateTime?
-        public let lastBuildDate: IETF.RFC.`5322`.DateTime?
+        public let published: IETF.RFC.`5322`.DateTime?
+        public let built: IETF.RFC.`5322`.DateTime?
         public let categories: [Category]
         public let generator: String?
         public let docs: IETF.RFC.`3986`.URI?
         public let cloud: Cloud?
         public let ttl: Int?
         public let image: Image?
-        public let textInput: TextInput?
-        public let skipHours: Set<Hour>?
-        public let skipDays: [Weekday]?
+        public let textInput: Text.Input?
+        public let skip: Skip?
 
         public let items: [Item]
 
@@ -38,17 +37,16 @@ extension RSS {
             copyright: String? = nil,
             managingEditor: String? = nil,
             technicalContact: String? = nil,
-            pubDate: IETF.RFC.`5322`.DateTime? = nil,
-            lastBuildDate: IETF.RFC.`5322`.DateTime? = nil,
+            published: IETF.RFC.`5322`.DateTime? = nil,
+            built: IETF.RFC.`5322`.DateTime? = nil,
             categories: [Category] = [],
             generator: String? = nil,
             docs: IETF.RFC.`3986`.URI? = nil,
             cloud: Cloud? = nil,
             ttl: Cardinal? = nil,
             image: Image? = nil,
-            textInput: TextInput? = nil,
-            skipHours: Set<Hour>? = nil,
-            skipDays: [Weekday]? = nil,
+            textInput: Text.Input? = nil,
+            skip: Skip? = nil,
             items: [Item] = []
         ) {
             self.title = title
@@ -58,8 +56,8 @@ extension RSS {
             self.copyright = copyright
             self.managingEditor = managingEditor
             self.technicalContact = technicalContact
-            self.pubDate = pubDate
-            self.lastBuildDate = lastBuildDate
+            self.published = published
+            self.built = built
             self.categories = categories
             self.generator = generator
             self.docs = docs
@@ -67,8 +65,7 @@ extension RSS {
             self.ttl = ttl.map { Int(clamping: $0) }
             self.image = image
             self.textInput = textInput
-            self.skipHours = skipHours
-            self.skipDays = skipDays
+            self.skip = skip
             self.items = items
         }
 
@@ -81,17 +78,16 @@ extension RSS {
             copyright: String? = nil,
             managingEditor: String? = nil,
             technicalContact: String? = nil,
-            pubDate: IETF.RFC.`5322`.DateTime? = nil,
-            lastBuildDate: IETF.RFC.`5322`.DateTime? = nil,
+            published: IETF.RFC.`5322`.DateTime? = nil,
+            built: IETF.RFC.`5322`.DateTime? = nil,
             categories: [Category] = [],
             generator: String? = nil,
             docs: D? = IETF.RFC.`3986`.URI?.none,
             cloud: Cloud? = nil,
             ttl: Cardinal? = nil,
             image: Image? = nil,
-            textInput: TextInput? = nil,
-            skipHours: Set<Hour>? = nil,
-            skipDays: [Weekday]? = nil,
+            textInput: Text.Input? = nil,
+            skip: Skip? = nil,
             items: [Item] = []
         ) {
             self.init(
@@ -102,8 +98,8 @@ extension RSS {
                 copyright: copyright,
                 managingEditor: managingEditor,
                 technicalContact: technicalContact,
-                pubDate: pubDate,
-                lastBuildDate: lastBuildDate,
+                published: published,
+                built: built,
                 categories: categories,
                 generator: generator,
                 docs: docs?.uri,
@@ -111,8 +107,7 @@ extension RSS {
                 ttl: ttl,
                 image: image,
                 textInput: textInput,
-                skipHours: skipHours,
-                skipDays: skipDays,
+                skip: skip,
                 items: items
             )
         }

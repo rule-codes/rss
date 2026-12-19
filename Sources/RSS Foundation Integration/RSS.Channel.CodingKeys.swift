@@ -37,6 +37,9 @@ extension RSS.Channel: Encodable, Decodable {
         } catch {
             language = nil
         }
+        let skipHours = try container.decodeIfPresent(Set<RSS.Hour>.self, forKey: .skipHours)
+        let skipDays = try container.decodeIfPresent([RSS.Weekday].self, forKey: .skipDays)
+        let skip = (skipHours == nil && skipDays == nil) ? nil : RSS.Channel.Skip(hours: skipHours, days: skipDays)
         self.init(
             title: try container.decode(String.self, forKey: .title),
             link: try container.decode(IETF.RFC.`3986`.URI.self, forKey: .link),
@@ -45,8 +48,8 @@ extension RSS.Channel: Encodable, Decodable {
             copyright: try container.decodeIfPresent(String.self, forKey: .copyright),
             managingEditor: try container.decodeIfPresent(String.self, forKey: .managingEditor),
             technicalContact: try container.decodeIfPresent(String.self, forKey: .technicalContact),
-            pubDate: try container.decodeIfPresent(IETF.RFC.`5322`.DateTime.self, forKey: .pubDate),
-            lastBuildDate: try container.decodeIfPresent(
+            published: try container.decodeIfPresent(IETF.RFC.`5322`.DateTime.self, forKey: .pubDate),
+            built: try container.decodeIfPresent(
                 IETF.RFC.`5322`.DateTime.self,
                 forKey: .lastBuildDate
             ),
@@ -57,9 +60,8 @@ extension RSS.Channel: Encodable, Decodable {
             cloud: try container.decodeIfPresent(RSS.Cloud.self, forKey: .cloud),
             ttl: try container.decodeIfPresent(UInt.self, forKey: .ttl).map { Cardinal($0) },
             image: try container.decodeIfPresent(RSS.Image.self, forKey: .image),
-            textInput: try container.decodeIfPresent(RSS.TextInput.self, forKey: .textInput),
-            skipHours: try container.decodeIfPresent(Set<RSS.Hour>.self, forKey: .skipHours),
-            skipDays: try container.decodeIfPresent([RSS.Weekday].self, forKey: .skipDays),
+            textInput: try container.decodeIfPresent(RSS.Text.Input.self, forKey: .textInput),
+            skip: skip,
             items: try container.decodeIfPresent([RSS.Item].self, forKey: .items) ?? []
         )
     }
@@ -73,8 +75,8 @@ extension RSS.Channel: Encodable, Decodable {
         try container.encodeIfPresent(copyright, forKey: .copyright)
         try container.encodeIfPresent(managingEditor, forKey: .managingEditor)
         try container.encodeIfPresent(technicalContact, forKey: .technicalContact)
-        try container.encodeIfPresent(pubDate, forKey: .pubDate)
-        try container.encodeIfPresent(lastBuildDate, forKey: .lastBuildDate)
+        try container.encodeIfPresent(published, forKey: .pubDate)
+        try container.encodeIfPresent(built, forKey: .lastBuildDate)
         try container.encode(categories, forKey: .categories)
         try container.encodeIfPresent(generator, forKey: .generator)
         try container.encodeIfPresent(docs, forKey: .docs)
@@ -82,8 +84,8 @@ extension RSS.Channel: Encodable, Decodable {
         try container.encodeIfPresent(ttl, forKey: .ttl)
         try container.encodeIfPresent(image, forKey: .image)
         try container.encodeIfPresent(textInput, forKey: .textInput)
-        try container.encodeIfPresent(skipHours, forKey: .skipHours)
-        try container.encodeIfPresent(skipDays, forKey: .skipDays)
+        try container.encodeIfPresent(skip?.hours, forKey: .skipHours)
+        try container.encodeIfPresent(skip?.days, forKey: .skipDays)
         try container.encode(items, forKey: .items)
     }
 }

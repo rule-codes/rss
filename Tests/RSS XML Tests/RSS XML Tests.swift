@@ -16,7 +16,7 @@
                     link: try IETF.RFC.`3986`.URI("https://feed.rule.law/nl"),
                     description: "What changes in Dutch law",
                     categories: [RSS.Category(domain: "https://rule.law/series", value: "stb")],
-                    skipHours: [3, 1],
+                    skip: .init(hours: [3, 1]),
                     items: [
                         try RSS.Item(
                             title: "Staatsblad 2026, 368",

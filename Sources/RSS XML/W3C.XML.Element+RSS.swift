@@ -27,8 +27,8 @@
                 channel.copyright.map { W3C.XML.Element(rss: "copyright", $0) },
                 channel.managingEditor.map { W3C.XML.Element(rss: "managingEditor", $0) },
                 channel.technicalContact.map { W3C.XML.Element(rss: "webMaster", $0) },
-                channel.pubDate.map { W3C.XML.Element(rss: "pubDate", $0.description) },
-                channel.lastBuildDate.map { W3C.XML.Element(rss: "lastBuildDate", $0.description) },
+                channel.published.map { W3C.XML.Element(rss: "pubDate", $0.description) },
+                channel.built.map { W3C.XML.Element(rss: "lastBuildDate", $0.description) },
             ].compactMap { $0.map(W3C.XML.Content.element) }
             content += channel.categories.map { .element(W3C.XML.Element($0)) }
             content += [
@@ -38,10 +38,10 @@
                 channel.ttl.map { W3C.XML.Element(rss: "ttl", "\($0)") },
                 channel.image.map(W3C.XML.Element.init),
                 channel.textInput.map(W3C.XML.Element.init),
-                channel.skipHours.map { hours in
+                channel.skip?.hours.map { hours in
                     W3C.XML.Element(name: "skipHours", content: hours.sorted().map { .element(W3C.XML.Element(rss: "hour", "\($0.value)")) })
                 },
-                channel.skipDays.map { days in
+                channel.skip?.days.map { days in
                     W3C.XML.Element(name: "skipDays", content: days.map { .element(W3C.XML.Element(rss: "day", String($0))) })
                 },
             ].compactMap { $0.map(W3C.XML.Content.element) }
@@ -123,7 +123,7 @@
             )
         }
 
-        public init(_ input: RSS.TextInput) {
+        public init(_ input: RSS.Text.Input) {
             self.init(
                 name: "textInput",
                 content: [
