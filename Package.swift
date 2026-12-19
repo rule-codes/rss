@@ -42,11 +42,11 @@ let package = Package(
             name: "RSS XML",
             dependencies: [
                 .target(name: "RSS"),
-                .product(name: "W3C XML", package: "w3c-xml"),
-                .product(name: "IETF RFC 1123", package: "ietf-rfc-1123"),
-                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
-                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
-                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
+                .product(name: "W3C XML", package: "w3c-xml", condition: .when(traits: ["W3CXML"])),
+                .product(name: "IETF RFC 1123", package: "ietf-rfc-1123", condition: .when(traits: ["W3CXML"])),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986", condition: .when(traits: ["W3CXML"])),
+                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322", condition: .when(traits: ["W3CXML"])),
+                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646", condition: .when(traits: ["W3CXML"])),
             ]
         ),
         .target(
