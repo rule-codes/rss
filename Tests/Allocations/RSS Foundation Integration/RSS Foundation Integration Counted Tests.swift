@@ -64,7 +64,7 @@
             Self.record("RSS.Cloud.init(from:)", expected: 31) {
                 do { Benchmark.consume(try decoder.decode(RSS.Cloud.self, from: data)) } catch {}
             }
-            Self.record("RSS.Cloud.encode(to:)", expected: 10) {
+            Self.record("RSS.Cloud.encode(to:)", expected: 11) {
                 do { Benchmark.consume(try encoder.encode(value)) } catch {}
             }
         }
