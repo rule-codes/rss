@@ -76,7 +76,7 @@ let package = Package(
             dependencies: [
                 .target(name: "RSS"),
                 .target(name: "RSS XML"),
-                .product(name: "W3C XML", package: "w3c-xml"),
+                .product(name: "W3C XML", package: "w3c-xml", condition: .when(traits: ["W3CXML"])),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
             ]
