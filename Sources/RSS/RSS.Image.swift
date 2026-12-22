@@ -35,24 +35,5 @@ extension RSS {
             self.height = height
             self.description = description
         }
-
-        @_disfavoredOverload
-        public init<U: IETF.RFC.`3986`.URI.Representable, L: IETF.RFC.`3986`.URI.Representable>(
-            url: U,
-            title: String,
-            link: L,
-            width: Cardinal? = nil,
-            height: Cardinal? = nil,
-            description: String? = nil
-        ) throws(Error) {
-            try self.init(
-                url: url.uri,
-                title: title,
-                link: link.uri,
-                width: width,
-                height: height,
-                description: description
-            )
-        }
     }
 }

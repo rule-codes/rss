@@ -10,10 +10,5 @@ extension RSS {
             self.url = url
             self.value = value
         }
-
-        @_disfavoredOverload
-        public init<T: IETF.RFC.`3986`.URI.Representable>(url: T, value: String) {
-            self.init(url: url.uri, value: value)
-        }
     }
 }

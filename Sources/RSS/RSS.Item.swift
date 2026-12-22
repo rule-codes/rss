@@ -45,32 +45,5 @@ extension RSS {
             self.pubDate = pubDate
             self.source = source
         }
-
-        @_disfavoredOverload
-        public init<L: IETF.RFC.`3986`.URI.Representable, C: IETF.RFC.`3986`.URI.Representable>(
-            title: String? = nil,
-            description: String? = nil,
-            link: L? = IETF.RFC.`3986`.URI?.none,
-            author: String? = nil,
-            categories: [Category] = [],
-            comments: C? = IETF.RFC.`3986`.URI?.none,
-            enclosure: Enclosure? = nil,
-            guid: GUID? = nil,
-            pubDate: IETF.RFC.`5322`.DateTime? = nil,
-            source: Source? = nil
-        ) throws(Error) {
-            try self.init(
-                title: title,
-                description: description,
-                link: link?.uri,
-                author: author,
-                categories: categories,
-                comments: comments?.uri,
-                enclosure: enclosure,
-                guid: guid,
-                pubDate: pubDate,
-                source: source
-            )
-        }
     }
 }

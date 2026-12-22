@@ -15,12 +15,3 @@ extension RSS.Hour {
         lhs.value < rhs.value
     }
 }
-
-extension RSS.Hour: ExpressibleByIntegerLiteral {
-    public init(integerLiteral value: Int) {
-        guard let hour = RSS.Hour(value) else {
-            preconditionFailure("Hour must be 0-23, got \(value)")
-        }
-        self = hour
-    }
-}

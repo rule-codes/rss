@@ -28,7 +28,6 @@ extension RSS {
 
         public let items: [Item]
 
-        @_disfavoredOverload
         public init(
             title: String,
             link: IETF.RFC.`3986`.URI,
@@ -67,49 +66,6 @@ extension RSS {
             self.textInput = textInput
             self.skip = skip
             self.items = items
-        }
-
-        @_disfavoredOverload
-        public init<L: IETF.RFC.`3986`.URI.Representable, D: IETF.RFC.`3986`.URI.Representable>(
-            title: String,
-            link: L,
-            description: String,
-            language: IETF.RFC.`5646`.Tag? = nil,
-            copyright: String? = nil,
-            managingEditor: String? = nil,
-            technicalContact: String? = nil,
-            published: IETF.RFC.`5322`.DateTime? = nil,
-            built: IETF.RFC.`5322`.DateTime? = nil,
-            categories: [Category] = [],
-            generator: String? = nil,
-            docs: D? = IETF.RFC.`3986`.URI?.none,
-            cloud: Cloud? = nil,
-            ttl: Cardinal? = nil,
-            image: Image? = nil,
-            textInput: Text.Input? = nil,
-            skip: Skip? = nil,
-            items: [Item] = []
-        ) {
-            self.init(
-                title: title,
-                link: link.uri,
-                description: description,
-                language: language,
-                copyright: copyright,
-                managingEditor: managingEditor,
-                technicalContact: technicalContact,
-                published: published,
-                built: built,
-                categories: categories,
-                generator: generator,
-                docs: docs?.uri,
-                cloud: cloud,
-                ttl: ttl,
-                image: image,
-                textInput: textInput,
-                skip: skip,
-                items: items
-            )
         }
     }
 }

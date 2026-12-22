@@ -109,7 +109,7 @@
 
         @Test
         func `RSS.Hour coded`() throws {
-            let value = RSS.Hour(integerLiteral: 12)
+            let value = try #require(RSS.Hour(12))
             let (data, decoder, encoder) = try Self.coding(value)
             Self.record("RSS.Hour.init(from:)", expected: 6) {
                 do { Benchmark.consume(try decoder.decode(RSS.Hour.self, from: data)) } catch {}

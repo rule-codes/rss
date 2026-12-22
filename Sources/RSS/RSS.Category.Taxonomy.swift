@@ -16,10 +16,3 @@ extension RSS.Category.Taxonomy: ExpressibleByStringLiteral {
         self.init(value)
     }
 }
-
-extension RSS.Category.Taxonomy: CustomStringConvertible {
-
-    public var description: String {
-        value
-    }
-}

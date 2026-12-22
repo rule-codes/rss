@@ -42,7 +42,7 @@
                     W3C.XML.Element(name: "skipHours", content: hours.sorted().map { .element(W3C.XML.Element(rss: "hour", "\($0.value)")) })
                 },
                 channel.skip?.days.map { days in
-                    W3C.XML.Element(name: "skipDays", content: days.map { .element(W3C.XML.Element(rss: "day", String($0))) })
+                    W3C.XML.Element(name: "skipDays", content: days.map { weekday in .element(W3C.XML.Element(rss: "day", weekday.rawValue)) })
                 },
             ].compactMap { $0.map(W3C.XML.Content.element) }
             content += channel.items.map { .element(W3C.XML.Element($0)) }

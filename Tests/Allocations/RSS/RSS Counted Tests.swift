@@ -79,18 +79,22 @@
         }
 
         @Test
-        func `RSS.Cloud.Protocol.init(stringLiteral:)`() {
-            Self.record("RSS.Cloud.`Protocol`.init(stringLiteral:)", expected: 0) {
-                let made: RSS.Cloud.`Protocol` = .init(stringLiteral: "xml-rpc")
-                Benchmark.consume(made)
+        func `RSS.Channel.init(title:link:description:)`() throws {
+            let uri = try Self.address()
+            Self.record(
+                "RSS.Channel.init(title:link:description:language:copyright:managingEditor:technicalContact:published:built:categories:generator:docs:cloud:ttl:image:textInput:skip:items:)",
+                expected: 0
+            ) {
+                Benchmark.consume(RSS.Channel(title: "T", link: uri, description: "D"))
             }
         }
 
         @Test
-        func `RSS.Cloud.Protocol.description`() {
-            let value: RSS.Cloud.`Protocol` = .soap11
-            Self.record("RSS.Cloud.`Protocol`.description", expected: 0) {
-                Benchmark.consume(value.description)
+        func `RSS.Hour ordered`() throws {
+            let early = try #require(RSS.Hour(1))
+            let late = try #require(RSS.Hour(2))
+            Self.record("RSS.Hour.<(_:_:)", expected: 0) {
+                Benchmark.consume(early < late)
             }
         }
     }

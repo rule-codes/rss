@@ -17,13 +17,3 @@ extension RSS.Cloud.`Protocol` {
 }
 
 extension RSS.Cloud.`Protocol`: RawRepresentable {}
-
-extension RSS.Cloud.`Protocol`: ExpressibleByStringLiteral {
-    public init(stringLiteral value: String) {
-        self.init(rawValue: value)
-    }
-}
-
-extension RSS.Cloud.`Protocol`: CustomStringConvertible {
-    public var description: String { rawValue }
-}

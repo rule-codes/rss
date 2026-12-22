@@ -20,7 +20,7 @@ extension `Codable Tests` {
                 description: "A blog about Swift development",
                 language: try IETF.RFC.`5646`.Tag("en-US"),
                 categories: ["Technology"],
-                skip: .init(hours: [12], days: [.monday]),
+                skip: .init(hours: [try #require(RSS.Hour(12))], days: [.monday]),
                 items: [
                     try RSS.Item(
                         title: "First Post",
@@ -38,6 +38,71 @@ extension `Codable Tests` {
             )
 
             #expect(decoded == channel)
+        }
+
+        @Test
+        func `every optional field survives a JSON round trip`() throws {
+            let link = try IETF.RFC.`3986`.URI("https://example.com")
+            let date = try IETF.RFC.`5322`.DateTime(year: 2025, month: 1, day: 1)
+            let channel = RSS.Channel(
+                title: "My Blog",
+                link: link,
+                description: "A blog about Swift development",
+                copyright: "© 2025",
+                managingEditor: "editor@example.com",
+                technicalContact: "webmaster@example.com",
+                published: date,
+                built: date,
+                categories: [RSS.Category(domain: "https://example.com/categories", value: "Technology")],
+                generator: "My Generator",
+                docs: link,
+                cloud: RSS.Cloud(
+                    domain: try IETF.RFC.`1123`.Domain("rpc.example.com"),
+                    port: 80,
+                    path: try IETF.RFC.`3986`.URI.Path("/RPC2"),
+                    registerProcedure: "pingMe",
+                    protocol: .soap11
+                ),
+                ttl: 60,
+                image: try RSS.Image(url: link, title: "Logo", link: link, width: 88, height: 31, description: "The logo"),
+                textInput: RSS.Text.Input(title: "Search", description: "Search the feed", name: "q", link: link),
+                items: [
+                    try RSS.Item(
+                        title: "First Post",
+                        categories: ["Swift"],
+                        comments: link,
+                        enclosure: RSS.Enclosure(url: link, length: 1024, type: "audio/mpeg"),
+                        source: RSS.Source(url: link, value: "Elsewhere")
+                    )
+                ]
+            )
+
+            let decoded = try JSONDecoder().decode(
+                RSS.Channel.self,
+                from: try JSONEncoder().encode(channel)
+            )
+
+            #expect(decoded == channel)
+        }
+
+        @Test
+        func `missing categories and items decode as empty lists`() throws {
+            let channel = try JSONDecoder().decode(
+                RSS.Channel.self,
+                from: Data(#"{"title":"T","link":"https://example.com","description":"D"}"#.utf8)
+            )
+            let item = try JSONDecoder().decode(RSS.Item.self, from: Data(#"{"title":"T"}"#.utf8))
+
+            #expect(channel.categories.isEmpty)
+            #expect(channel.items.isEmpty)
+            #expect(item.categories.isEmpty)
+        }
+
+        @Test
+        func `a GUID without isPermaLink decodes as a permalink`() throws {
+            let guid = try JSONDecoder().decode(RSS.GUID.self, from: Data(#"{"value":"https://example.com/1"}"#.utf8))
+
+            #expect(guid.isPermaLink)
         }
 
         @Test

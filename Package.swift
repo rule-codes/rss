@@ -77,8 +77,10 @@ let package = Package(
                 .target(name: "RSS"),
                 .target(name: "RSS XML"),
                 .product(name: "W3C XML", package: "w3c-xml"),
+                .product(name: "IETF RFC 1123", package: "ietf-rfc-1123"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
+                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
             ]
         ),
         .testTarget(

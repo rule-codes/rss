@@ -6,7 +6,7 @@ Use this package when you build or hold an RSS 2.0 feed (the RSS Advisory Board'
 
 - `RSS XML` writes a channel inside `<rss version="2.0">`: its title, link and description first, then each optional element only when present, then its items. Dates are RFC 5322 dates, skipped hours are written in ascending order, and a GUID always carries `isPermaLink`.
 - An `RSS.Image` is at most 144 wide and 400 high. A larger width or height is refused.
-- An `RSS.Hour` is 0 through 23. An integer literal outside that range traps.
+- An `RSS.Hour` is 0 through 23. A number outside that range is refused.
 - An `RSS.GUID` is a permalink unless you say otherwise. A permalink must parse as a URI with a scheme. A GUID that is not a permalink accepts any text.
 - `RSS.Weekday` values are the full English day names, such as `Monday`.
 - With `RSS Foundation Integration`, decoding runs the same checks as the initializers. A GUID without `isPermaLink` decodes as a permalink. Missing `categories` and `items` decode as empty lists.
