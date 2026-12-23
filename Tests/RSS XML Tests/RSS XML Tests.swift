@@ -32,7 +32,7 @@
             }
 
             func parsed() throws -> W3C.XML.Element {
-                try W3C.XML.parse(W3C.XML.Document(try channel()).encode()).root
+                try W3C.XML.Document(W3C.XML.Document(try channel()).encode()).root
             }
 
             @Test func `the document is an rss element of version 2.0 holding one channel`() throws {
@@ -87,7 +87,7 @@
                         )
                     ]
                 )
-                let root = try W3C.XML.parse(W3C.XML.Document(full).encode()).root
+                let root = try W3C.XML.Document(W3C.XML.Document(full).encode()).root
                 let channel = try #require(root.children.first)
 
                 #expect(
