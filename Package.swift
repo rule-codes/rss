@@ -25,6 +25,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-5322", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-5646", branch: "main"),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
         .package(url: "https://github.com/rule-codes/w3c-xml", branch: "main"),
     ],
     targets: [
@@ -42,11 +43,13 @@ let package = Package(
             name: "RSS XML",
             dependencies: [
                 .target(name: "RSS"),
+                .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["W3CXML"])),
                 .product(name: "W3C XML", package: "w3c-xml", condition: .when(traits: ["W3CXML"])),
                 .product(name: "IETF RFC 1123", package: "ietf-rfc-1123", condition: .when(traits: ["W3CXML"])),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986", condition: .when(traits: ["W3CXML"])),
                 .product(name: "IETF RFC 5322", package: "ietf-rfc-5322", condition: .when(traits: ["W3CXML"])),
                 .product(name: "IETF RFC 5646", package: "ietf-rfc-5646", condition: .when(traits: ["W3CXML"])),
+                .product(name: "Standard Library Extensions", package: "standard-library-extensions", condition: .when(traits: ["W3CXML"])),
             ]
         ),
         .target(

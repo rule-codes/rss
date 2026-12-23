@@ -8,9 +8,17 @@
 
     extension W3C.XML.Document {
         public init(_ channel: RSS.Channel) {
+            self.init(RSS.Document(channel: channel))
+        }
+
+        public init(_ document: RSS.Document) {
             self.init(
                 declaration: W3C.XML.Declaration(version: .v1_0, encoding: "UTF-8"),
-                root: W3C.XML.Element(name: "rss", attributes: [W3C.XML.Attribute(name: "version", value: "2.0")], content: [.element(W3C.XML.Element(channel))])
+                root: W3C.XML.Element(
+                    name: "rss",
+                    attributes: [W3C.XML.Attribute(name: "version", value: document.version.rawValue)],
+                    content: [.element(W3C.XML.Element(document.channel))]
+                )
             )
         }
     }
