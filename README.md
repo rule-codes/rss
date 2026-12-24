@@ -52,3 +52,14 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `RSS.Text` (enum)
 - `RSS.Text.Input` (struct)
 - `RSS.Weekday` (enum)
+
+### RSS_XML
+
+- `RSS.Document` (struct)
+- `RSS.Parse` (enum)
+- `RSS.Parse.Error` (enum)
+- `RSS.Parse.Extension` (struct)
+- `RSS.Parse.Omission` (struct)
+- `RSS.Parse.Omission.Reason` (enum)
+- `RSS.Parse.Report` (struct)
+- `RSS.Version` (enum)
