@@ -4,8 +4,10 @@
 
     extension RSS.Image {
 
+        private static let once: Set<String> = ["url", "title", "link", "width", "height", "description"]
+
         public init(_ element: W3C.XML.Element, report: inout RSS.Parse.Report) throws(RSS.Parse.Error) {
-            var part = try RSS.Parse.Part(element, "image", once: ["url", "title", "link", "width", "height", "description"])
+            var part = try RSS.Parse.Part(element, "image", once: Self.once)
             let url = try part.required("url", RSS.Parse.uri)
             let title = try part.required("title", RSS.Parse.text)
             let link = try part.required("link", RSS.Parse.uri)

@@ -112,7 +112,7 @@
         @Test
         func `RSS.Document.init(_:report:)`() throws {
             let document = W3C.XML.Document(try Self.feed())
-            Self.record("RSS.Document.init(_:report:)", expected: 32) {
+            Self.record("RSS.Document.init(_:report:)", expected: 28) {
                 var report = RSS.Parse.Report()
                 do throws(RSS.Parse.Error) { Benchmark.consume(try RSS.Document(document, report: &report)) } catch {}
             }
@@ -127,13 +127,13 @@
         @Test
         func `RSS.Channel.init(_:report:)`() throws {
             let element = W3C.XML.Element(try Self.feed())
-            Self.read("RSS.Channel.init(_:report:)", expected: 28, element, RSS.Channel.init(_:report:))
+            Self.read("RSS.Channel.init(_:report:)", expected: 24, element, RSS.Channel.init(_:report:))
         }
 
         @Test
         func `RSS.Item.init(_:report:)`() throws {
             let element = W3C.XML.Element(try #require(try Self.feed().items.first))
-            Self.read("RSS.Item.init(_:report:)", expected: 14, element, RSS.Item.init(_:report:))
+            Self.read("RSS.Item.init(_:report:)", expected: 12, element, RSS.Item.init(_:report:))
         }
 
         @Test
@@ -163,7 +163,7 @@
         @Test
         func `RSS.Image.init(_:report:)`() throws {
             let element = W3C.XML.Element(try RSS.Image(url: try IETF.RFC.`3986`.URI("https://a.example/"), title: "T", link: try IETF.RFC.`3986`.URI("https://a.example/")))
-            Self.read("RSS.Image.init(_:report:)", expected: 8, element, RSS.Image.init(_:report:))
+            Self.read("RSS.Image.init(_:report:)", expected: 7, element, RSS.Image.init(_:report:))
         }
 
         @Test
@@ -183,7 +183,7 @@
         @Test
         func `RSS.Text.Input.init(_:report:)`() throws {
             let element = W3C.XML.Element(RSS.Text.Input(title: "T", description: "D", name: "q", link: try IETF.RFC.`3986`.URI("https://a.example/")))
-            Self.read("RSS.Text.Input.init(_:report:)", expected: 9, element, RSS.Text.Input.init(_:report:))
+            Self.read("RSS.Text.Input.init(_:report:)", expected: 8, element, RSS.Text.Input.init(_:report:))
         }
 
         @Test

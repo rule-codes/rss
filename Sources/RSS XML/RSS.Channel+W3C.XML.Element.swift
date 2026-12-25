@@ -4,16 +4,15 @@
 
     extension RSS.Channel {
 
+        private static let once: Set<String> = [
+            "title", "link", "description", "language", "copyright", "managingEditor", "webMaster", "pubDate", "lastBuildDate",
+            "generator", "docs", "cloud", "ttl", "image", "textInput", "skipHours", "skipDays",
+        ]
+
+        private static let many: Set<String> = ["category", "item"]
+
         public init(_ element: W3C.XML.Element, report: inout RSS.Parse.Report) throws(RSS.Parse.Error) {
-            var part = try RSS.Parse.Part(
-                element,
-                "channel",
-                once: [
-                    "title", "link", "description", "language", "copyright", "managingEditor", "webMaster", "pubDate", "lastBuildDate",
-                    "generator", "docs", "cloud", "ttl", "image", "textInput", "skipHours", "skipDays",
-                ],
-                many: ["category", "item"]
-            )
+            var part = try RSS.Parse.Part(element, "channel", once: Self.once, many: Self.many)
             var items: [RSS.Parse.Report] = []
             self.init(
                 title: try part.required("title", RSS.Parse.text),

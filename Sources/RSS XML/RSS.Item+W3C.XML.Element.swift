@@ -4,13 +4,14 @@
 
     extension RSS.Item {
 
+        private static let once: Set<String> = [
+            "title", "description", "link", "author", "comments", "enclosure", "guid", "pubDate", "source",
+        ]
+
+        private static let many: Set<String> = ["category"]
+
         public init(_ element: W3C.XML.Element, report: inout RSS.Parse.Report) throws(RSS.Parse.Error) {
-            var part = try RSS.Parse.Part(
-                element,
-                "item",
-                once: ["title", "description", "link", "author", "comments", "enclosure", "guid", "pubDate", "source"],
-                many: ["category"]
-            )
+            var part = try RSS.Parse.Part(element, "item", once: Self.once, many: Self.many)
             let title = part.optional("title", RSS.Parse.text)
             let description = part.optional("description", RSS.Parse.text)
             let link = part.optional("link", RSS.Parse.uri)
