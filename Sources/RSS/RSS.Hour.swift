@@ -5,7 +5,7 @@ extension RSS {
 
         public init?(_ value: some BinaryInteger) {
             guard value >= 0, value <= 23 else { return nil }
-            self.value = Int(value)
+            self.value = Int(truncatingIfNeeded: value)
         }
     }
 }

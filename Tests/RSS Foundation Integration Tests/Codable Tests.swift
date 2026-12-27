@@ -133,6 +133,30 @@ extension `Codable Tests` {
         }
 
         @Test
+        func `an item's author and a GUID that is no permalink survive a JSON round trip`() throws {
+            let item = try RSS.Item(title: "T", author: "author@example.com", guid: RSS.GUID("post 1", isPermaLink: false))
+            #expect(try JSONDecoder().decode(RSS.Item.self, from: try JSONEncoder().encode(item)) == item)
+        }
+
+        @Test
+        func `a language that is no language tag is left out`() throws {
+            let channel = try JSONDecoder().decode(
+                RSS.Channel.self,
+                from: Data(#"{"title":"T","link":"https://example.com","description":"D","language":"?"}"#.utf8)
+            )
+            #expect(channel.language == nil)
+            #expect(channel.title == "T")
+        }
+
+        @Test
+        func `decoding a day that is no weekday fails`() throws {
+            #expect(try JSONDecoder().decode(RSS.Weekday.self, from: Data(#""Monday""#.utf8)) == .monday)
+            #expect(throws: DecodingError.self) {
+                try JSONDecoder().decode(RSS.Weekday.self, from: Data(#""Mon""#.utf8))
+            }
+        }
+
+        @Test
         func `decoding an hour outside the day fails`() throws {
             #expect(throws: (any Swift::Error).self) {
                 try JSONDecoder().decode(RSS.Hour.self, from: Data("24".utf8))

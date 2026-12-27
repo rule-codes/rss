@@ -250,6 +250,24 @@
             #expect(report.items.last?.omissions.last?.element.textContent == "42")
         }
 
+        @Test func `each part reports the elements it does not know`() throws {
+            let inner = "<url>\(Self.link)</url><title>T</title><link>\(Self.link)</link><description>D</description><name>q</name>"
+            let (channel, report) = try channel(
+                """
+                <category>News<x/></category>
+                <cloud domain="rpc.example.org" port="80" path="/" registerProcedure="p" protocol="soap"><x/></cloud>
+                <image>\(inner)<x/></image><textInput>\(inner)<x/></textInput>
+                <item><title>I</title><enclosure url="\(Self.link)" length="1" type="t"><x/></enclosure>\
+                <guid>\(Self.link)<x/></guid><source url="\(Self.link)">S<x/></source></item>
+                """
+            )
+            #expect(channel.cloud != nil && channel.image != nil && channel.textInput != nil)
+            let unknown = report.omissions.filter { $0.element.name.local == "x" }
+            #expect(unknown.map(\.parent) == ["category", "cloud", "image", "textInput"])
+            #expect(report.items.first?.omissions.map(\.parent) == ["enclosure", "guid", "source"])
+            #expect(report.items.first?.omissions.allSatisfy { $0.reason == .unknown } == true)
+        }
+
         @Test func `an element inside text is reported and the text is kept`() throws {
             let (channel, report) = try channel("<copyright>a<b>bold</b>c</copyright>")
             #expect(channel.copyright == "ac")
