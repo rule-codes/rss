@@ -27,12 +27,16 @@
             #expect(report == RSS.Parse.Report())
         }
 
-        func channel(_ inner: String, root: String = "") throws -> (channel: RSS.Channel, report: RSS.Parse.Report) {
+        func channel(
+            _ inner: String,
+            root: String = "",
+            namespaces: W3C.XML.Namespace.Processing = .checked
+        ) throws -> (channel: RSS.Channel, report: RSS.Parse.Report) {
             var report = RSS.Parse.Report()
             let xml = """
                 <rss version="2.0" \(root)><channel><title>T</title><link>\(Self.link)</link><description>D</description>\(inner)</channel></rss>
                 """
-            let document = try RSS.Document(W3C.XML.Document(xml), report: &report)
+            let document = try RSS.Document(W3C.XML.Document(xml, namespaces: namespaces), report: &report)
             return (document.channel, report)
         }
 
@@ -261,7 +265,8 @@
                 <itunes:title>Not the title</itunes:title><link xmlns="\(atom)" href="\(Self.link)"/>
                 <item><title>I</title><itunes:duration>10:00</itunes:duration><undeclared:x/></item>
                 """,
-                root: #"xmlns:itunes="\#(podcast)""#
+                root: #"xmlns:itunes="\#(podcast)""#,
+                namespaces: .unchecked
             )
             #expect(channel.title == "T")
             #expect(report.omissions.isEmpty)
@@ -271,6 +276,10 @@
             let item = try #require(report.items.first)
             #expect(item.extensions.map(\.element.textContent) == ["10:00", ""])
             #expect(item.extensions.map { $0.namespace?.uri.map(String.init(describing:)) } == [podcast, nil])
+        }
+
+        @Test func `an undeclared prefix is refused unless namespaces are unchecked`() {
+            #expect(throws: W3C.XML.Parse.Error.self) { try channel("<undeclared:x/>") }
         }
 
         @Test func `the xml prefix is known without a declaration`() throws {
