@@ -45,8 +45,8 @@
 
         typealias Read<Value> = (W3C.XML.Element, inout RSS.Parse.Report) throws(RSS.Parse.Error) -> Value
 
-        mutating func required<Value>(_ name: String, _ read: Read<Value>) throws(RSS.Parse.Error) -> Value {
-            guard let child = children[name]?.first else { throw .missing(W3C.XML.Name(name), in: element.name) }
+        mutating func required<Value>(_ name: W3C.XML.Name, _ read: Read<Value>) throws(RSS.Parse.Error) -> Value {
+            guard let child = children[name.qualified]?.first else { throw .missing(name, in: element.name) }
             return try read(child, &report)
         }
 
@@ -68,20 +68,20 @@
             return values
         }
 
-        func attribute(_ name: String) throws(RSS.Parse.Error) -> String {
-            guard let value = element.attribute(name) else {
-                throw .attribute(W3C.XML.Name(name), of: element.name, value: nil)
+        func attribute(_ name: W3C.XML.Name) throws(RSS.Parse.Error) -> String {
+            guard let value = element.attribute(name.qualified) else {
+                throw .attribute(name, of: element.name, value: nil)
             }
             return value
         }
 
         func attribute<Value, Failure: Swift::Error>(
-            _ name: String,
+            _ name: W3C.XML.Name,
             _ read: (String) throws(Failure) -> Value?
         ) throws(RSS.Parse.Error) -> Value {
             let text = try attribute(name)
             guard let value = RSS.Parse.value(text, read) else {
-                throw .attribute(W3C.XML.Name(name), of: element.name, value: text)
+                throw .attribute(name, of: element.name, value: text)
             }
             return value
         }

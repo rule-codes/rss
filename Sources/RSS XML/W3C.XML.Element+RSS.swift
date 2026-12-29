@@ -143,7 +143,7 @@
             )
         }
 
-        init(rss name: String, _ text: String) {
+        init(rss name: W3C.XML.Name, _ text: String) {
             self.init(name: name, content: [.text(text)])
         }
     }

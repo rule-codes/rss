@@ -22,7 +22,7 @@
             read: (W3C.XML.Element, inout RSS.Parse.Report) throws -> Value
         ) throws {
             var report = RSS.Parse.Report()
-            let bytes = W3C.XML.Document(root: write(value)).encode()
+            let bytes = try W3C.XML.Document(root: write(value)).encode()
             #expect(try read(W3C.XML.Document(bytes).root, &report) == value)
             #expect(report == RSS.Parse.Report())
         }
@@ -174,7 +174,7 @@
             let kept = ["title", "link", "description"].filter { $0 != name }.map { "<\($0)>\(Self.link)</\($0)>" }.joined()
             let element = try element("<channel>\(kept)</channel>")
             var report = RSS.Parse.Report()
-            #expect(throws: RSS.Parse.Error.missing(W3C.XML.Name(name), in: "channel")) {
+            #expect(throws: RSS.Parse.Error.missing(try W3C.XML.Name(name), in: "channel")) {
                 try RSS.Channel(element, report: &report)
             }
             #expect(report == RSS.Parse.Report())
